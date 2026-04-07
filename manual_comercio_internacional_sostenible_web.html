@@ -1,0 +1,516 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);font-size:15px;line-height:1.7}
+.site{max-width:860px;margin:0 auto}
+.hero{background:#085041;color:#E1F5EE;padding:2.5rem 2rem 2rem;border-radius:var(--border-radius-lg);margin-bottom:2rem}
+.hero-tag{font-size:11px;letter-spacing:.08em;color:#5DCAA5;font-weight:500;margin-bottom:.5rem;text-transform:uppercase}
+.hero h1{font-size:26px;font-weight:500;color:#E1F5EE;line-height:1.3;margin-bottom:.5rem}
+.hero-sub{font-size:14px;color:#9FE1CB;margin-bottom:1.5rem}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.1);color:#9FE1CB;font-size:12px;padding:4px 12px;border-radius:999px;border:0.5px solid rgba(255,255,255,.15)}
+.meta-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2rem}
+.meta-card{flex:1;min-width:120px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 16px}
+.meta-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:2px}
+.meta-val{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2rem;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:1rem}
+.tab-btn{padding:7px 16px;border-radius:999px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;color:var(--color-text-secondary);cursor:pointer;transition:all .15s;font-family:var(--font-sans)}
+.tab-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.tab-btn.active{background:#085041;border-color:#085041;color:#E1F5EE}
+.section{display:none}
+.section.visible{display:block}
+.section-title{font-size:20px;font-weight:500;margin-bottom:.25rem;color:var(--color-text-primary)}
+.section-desc{font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.card-title{font-size:15px;font-weight:500;margin-bottom:.5rem;color:var(--color-text-primary)}
+.card-body{font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+.badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;margin-bottom:8px;font-weight:500}
+.badge-green{background:#EAF3DE;color:#27500A}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-coral{background:#FAECE7;color:#712B13}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+.reg-table{width:100%;font-size:13px;border-collapse:collapse;margin-bottom:1rem}
+.reg-table th{text-align:left;font-weight:500;font-size:12px;color:var(--color-text-secondary);padding:6px 10px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.reg-table td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;font-size:13px;color:var(--color-text-primary)}
+.reg-table tr:last-child td{border-bottom:none}
+.note{background:#E1F5EE;border-left:3px solid #1D9E75;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:12px 16px;margin-bottom:1rem;font-size:13px;color:#085041;line-height:1.5}
+.warn{background:#FAEEDA;border-left:3px solid #BA7517;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:12px 16px;margin-bottom:1rem;font-size:13px;color:#633806;line-height:1.5}
+.danger{background:#FCEBEB;border-left:3px solid #E24B4A;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:12px 16px;margin-bottom:1rem;font-size:13px;color:#791F1F;line-height:1.5}
+.steps{counter-reset:step;list-style:none;margin-bottom:1rem}
+.steps li{counter-increment:step;display:flex;gap:12px;margin-bottom:12px;font-size:14px;color:var(--color-text-secondary);line-height:1.5}
+.steps li::before{content:counter(step);min-width:24px;height:24px;border-radius:50%;background:#085041;color:#E1F5EE;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.bullet-list{list-style:none;margin-bottom:1rem}
+.bullet-list li{padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:14px;color:var(--color-text-secondary);line-height:1.5;display:flex;gap:8px}
+.bullet-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:#1D9E75;flex-shrink:0;margin-top:8px}
+.bullet-list li:last-child{border-bottom:none}
+.neg-table-wrap{overflow-x:auto;margin-bottom:1rem}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.price-row:last-child{border-bottom:none}
+.price-label{color:var(--color-text-secondary)}
+.price-exp{color:#085041;font-weight:500}
+.price-imp{color:#3C3489;font-weight:500}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.role-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem}
+.role-tag{font-size:11px;font-weight:500;padding:3px 10px;border-radius:999px;margin-bottom:8px;display:inline-block}
+.tag-exp{background:#E1F5EE;color:#085041}
+.tag-imp{background:#EEEDFE;color:#3C3489}
+.role-name{font-size:14px;font-weight:500;margin-bottom:4px;color:var(--color-text-primary)}
+.role-detail{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:1rem}
+.cert-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.cert-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.cert-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.4}
+.premium-bar{margin-bottom:10px}
+.premium-label{font-size:13px;color:var(--color-text-secondary);margin-bottom:4px}
+.premium-track{height:8px;background:var(--color-border-tertiary);border-radius:4px;overflow:hidden}
+.premium-fill{height:8px;background:#1D9E75;border-radius:4px}
+.premium-range{font-size:12px;color:#085041;margin-top:2px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.toc-card{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem;cursor:pointer;border:0.5px solid var(--color-border-tertiary);transition:border-color .15s}
+.toc-card:hover{border-color:var(--color-border-primary)}
+.toc-num{font-size:24px;font-weight:500;color:#1D9E75;line-height:1}
+.toc-title{font-size:13px;font-weight:500;margin-top:4px;color:var(--color-text-primary)}
+.toc-dur{font-size:12px;color:var(--color-text-secondary)}
+</style>
+
+<div class="site">
+
+<div class="hero">
+  <div class="hero-tag">Módulo 2 · Nivel avanzado</div>
+  <h1>Manual de Formación · Comercio Internacional Sostenible</h1>
+  <div class="hero-sub">Marco Regulatorio Internacional · Estrategias de Internacionalización · Operaciones Globales · Simulación Negociadora</div>
+  <div class="hero-pills">
+    <span class="pill">Green Deal & CBAM</span>
+    <span class="pill">Due Diligence ESG</span>
+    <span class="pill">Trazabilidad</span>
+    <span class="pill">Financiación verde</span>
+    <span class="pill">Negociación B2B</span>
+  </div>
+</div>
+
+<div class="meta-bar">
+  <div class="meta-card"><div class="meta-label">Duración total</div><div class="meta-val">4 horas</div></div>
+  <div class="meta-card"><div class="meta-label">Partes</div><div class="meta-val">4 módulos</div></div>
+  <div class="meta-card"><div class="meta-label">Nivel</div><div class="meta-val">Avanzado</div></div>
+  <div class="meta-card"><div class="meta-label">Enfoque</div><div class="meta-val">Exportadores</div></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="show('inicio')">Índice</button>
+  <button class="tab-btn" onclick="show('regulatorio')">1 · Marco regulatorio</button>
+  <button class="tab-btn" onclick="show('cbam')">CBAM</button>
+  <button class="tab-btn" onclick="show('cadenas')">Cadenas & certificaciones</button>
+  <button class="tab-btn" onclick="show('estrategias')">2 · Internacionalización</button>
+  <button class="tab-btn" onclick="show('financiacion')">Financiación</button>
+  <button class="tab-btn" onclick="show('operaciones')">3 · Operaciones</button>
+  <button class="tab-btn" onclick="show('negociacion')">4 · Simulación</button>
+</div>
+
+<div id="sec-inicio" class="section visible">
+  <div class="section-title">Índice de contenidos</div>
+  <div class="section-desc">Haz clic en cualquier módulo para navegar directamente a esa sección.</div>
+  <div class="toc-grid">
+    <div class="toc-card" onclick="show('regulatorio')"><div class="toc-num">1</div><div class="toc-title">Marco regulatorio internacional y cadenas de suministro</div><div class="toc-dur">120 min</div></div>
+    <div class="toc-card" onclick="show('estrategias')"><div class="toc-num">2</div><div class="toc-title">Estrategias de internacionalización sostenible</div><div class="toc-dur">120 min</div></div>
+    <div class="toc-card" onclick="show('operaciones')"><div class="toc-num">3</div><div class="toc-title">Operaciones internacionales sostenibles</div><div class="toc-dur">60 min</div></div>
+    <div class="toc-card" onclick="show('negociacion')"><div class="toc-num">4</div><div class="toc-title">Simulación de negociación internacional (role-playing)</div><div class="toc-dur">90 min</div></div>
+  </div>
+  <div class="note">Este manual forma parte del Módulo 2 de formación en comercio internacional sostenible. Las empresas que incorporen la sostenibilidad de forma genuina, documentada y estratégica en sus operaciones de internacionalización tendrán una ventaja competitiva duradera.</div>
+</div>
+
+<div id="sec-regulatorio" class="section">
+  <div class="section-title">Marco regulatorio internacional</div>
+  <div class="section-desc">El Green Deal europeo, la due diligence y los estándares regionales que todo exportador debe conocer.</div>
+
+  <div class="card">
+    <div class="badge badge-green">1.1 · Green Deal europeo</div>
+    <div class="card-title">El Pacto Verde Europeo y su impacto en el comercio</div>
+    <div class="card-body">Aprobado en 2019 e implementado desde 2021. Establece un marco integral para transformar la economía europea en una economía climáticamente neutra, circular y competitiva. Objetivo: neutralidad climática para 2050, con reducción del 55% de emisiones de GEI en 2030 respecto a 1990.</div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-green">Regulaciones clave del Green Deal</div>
+    <div style="overflow-x:auto">
+    <table class="reg-table">
+      <tr><th>Regulación</th><th>Ámbito</th><th>Impacto para exportadores</th></tr>
+      <tr><td><strong>CBAM</strong></td><td>Cemento, acero, aluminio, fertilizantes, electricidad, hidrógeno</td><td>Pago por carbono implícito en exportaciones a la UE</td></tr>
+      <tr><td><strong>EUDR</strong></td><td>Soja, carne, aceite de palma, madera, cacao, café, caucho</td><td>Trazabilidad geolocalizada hasta parcela de origen</td></tr>
+      <tr><td><strong>CSRD</strong></td><td>Empresas con +500 empleados (fase 1)</td><td>Informes de sostenibilidad auditables para toda la cadena de valor</td></tr>
+      <tr><td><strong>Reglamento de Baterías</strong></td><td>Vehículos eléctricos y almacenamiento</td><td>Pasaporte de batería con huella de carbono y origen de materiales</td></tr>
+      <tr><td><strong>Taxonomía Verde UE</strong></td><td>Finanzas y actividades económicas</td><td>Define qué actividades se consideran sostenibles para acceder a financiación verde</td></tr>
+    </table>
+    </div>
+    <div class="note">Las empresas que exporten a la UE deben entender el Green Deal no solo como una barrera regulatoria, sino como una oportunidad para reposicionarse como proveedores sostenibles de referencia.</div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">1.3 · Due Diligence</div>
+    <div class="card-title">Directiva CS3D: diligencia debida en derechos humanos y medio ambiente</div>
+    <div class="card-body" style="margin-bottom:12px">Obliga a las grandes empresas europeas a identificar, prevenir, mitigar y rendir cuentas sobre los impactos adversos en DDHH y medio ambiente en toda su cadena de valor, incluidos proveedores de terceros países.</div>
+    <div class="two-col">
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary)">Alcance</div>
+        <ul class="bullet-list">
+          <li>Más de 1.000 empleados y más de 450 M€ de facturación</li>
+          <li>Empresas no europeas con actividad en la UE (mismos umbrales)</li>
+          <li>Cadena aguas arriba: proveedores directos e indirectos</li>
+          <li>Cadena aguas abajo: distribuidores, minoristas, gestores de residuos</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary)">Obligaciones para proveedores</div>
+        <ul class="bullet-list">
+          <li>Transparencia en condiciones laborales y trabajo infantil</li>
+          <li>Impacto ambiental: emisiones, agua, biodiversidad</li>
+          <li>Disponibilidad para auditorías de clientes europeos</li>
+          <li>Planes de acción correctivos ante riesgos identificados</li>
+        </ul>
+      </div>
+    </div>
+    <div class="danger">El incumplimiento puede derivar en rescisión de contratos y sanciones de hasta el 5% de la facturación global de la empresa compradora. La due diligence ha pasado de buena práctica voluntaria a obligación legal exigible.</div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-purple">1.4 · Estándares regionales</div>
+    <div class="card-title">Panorama global por bloques económicos</div>
+    <div class="two-col">
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary)">Unión Europea (el más exigente)</div>
+        <ul class="bullet-list">
+          <li>Green Deal como marco paraguas</li>
+          <li>Taxonomía Verde: define actividades sostenibles</li>
+          <li>Reglamento de Diseño Ecológico</li>
+          <li>Normativa anti-greenwashing</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary)">Estados Unidos (enfoque sectorial)</div>
+        <ul class="bullet-list">
+          <li>IRA: incentivos a industria verde con requisitos de contenido local</li>
+          <li>UFLPA: prohibición de productos de Xinjiang</li>
+          <li>SEC Climate Disclosure Rule</li>
+          <li>California AB 32 y SB 253</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary)">Asia (rápida evolución)</div>
+        <ul class="bullet-list">
+          <li>Japón: TCFD obligatorio, neutralidad 2050</li>
+          <li>China: ETS nacional (el mayor del mundo), carbono neutro 2060</li>
+          <li>Singapur: impuesto al carbono progresivo</li>
+          <li>India: Renewable Purchase Obligations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sec-cbam" class="section">
+  <div class="section-title">CBAM · Mecanismo de ajuste de carbono en frontera</div>
+  <div class="section-desc">El primer mecanismo de precio del carbono aplicado en frontera a escala global. Esencial para exportadores de sectores industriales.</div>
+
+  <div class="card">
+    <div class="badge badge-amber">Fase transitoria: oct. 2023 · Fase definitiva: ene. 2026</div>
+    <div class="card-title">¿Cómo funciona el CBAM?</div>
+    <div class="card-body" style="margin-bottom:12px">Su objetivo es evitar la fuga de carbono: que empresas europeas trasladen producción a países con menor regulación climática.</div>
+    <ol class="steps">
+      <li>Identificación del contenido de carbono: el importador europeo declara las emisiones implícitas en los bienes importados (directas e indirectas según el sector).</li>
+      <li>Compra de certificados CBAM: el importador adquiere certificados cuyo precio se alinea con el precio semanal del CO₂ en el mercado europeo (ETS).</li>
+      <li>Deducción por carbono pagado en origen: si el exportador ya pagó un precio por el carbono en su país, se puede deducir, evitando la doble imposición.</li>
+      <li>Declaración anual verificada: a partir de 2026, los importadores presentarán una declaración anual verificada por un organismo acreditado.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Sectores afectados en la fase inicial</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem">
+      <span class="badge badge-amber">Cemento</span>
+      <span class="badge badge-amber">Acero y hierro</span>
+      <span class="badge badge-amber">Aluminio</span>
+      <span class="badge badge-amber">Fertilizantes nitrogenados</span>
+      <span class="badge badge-amber">Electricidad</span>
+      <span class="badge badge-amber">Hidrógeno</span>
+    </div>
+    <div class="card-body">La Comisión Europea tiene previsto ampliar el mecanismo a nuevos sectores siguiendo el calendario del mercado de emisiones ETS.</div>
+    <div class="note">Una empresa latinoamericana exportadora de acero con energía renovable y proceso eléctrico eficiente puede tener una ventaja competitiva real frente a una planta alimentada con carbón o gas, al pagar menos certificados CBAM.</div>
+  </div>
+</div>
+
+<div id="sec-cadenas" class="section">
+  <div class="section-title">Cadenas de suministro sostenibles</div>
+  <div class="section-desc">Trazabilidad, blockchain, huella de carbono en logística y certificaciones clave del comercio sostenible.</div>
+
+  <div class="card">
+    <div class="badge badge-green">1.5 · Trazabilidad y blockchain</div>
+    <div class="card-title">Tecnologías de trazabilidad en cadenas sostenibles</div>
+    <div class="card-body" style="margin-bottom:12px">El blockchain permite crear registros inmutables, descentralizados y auditables. Sus aplicaciones en comercio sostenible:</div>
+    <ul class="bullet-list">
+      <li>Registro de origen: localización GPS de parcelas, identidad del productor, fecha de cosecha</li>
+      <li>Certificación de procesos: análisis de laboratorio, certificaciones, auditorías</li>
+      <li>Seguimiento del transporte: temperatura, condiciones de almacenamiento, emisiones</li>
+      <li>Documentación comercial digital: carta de crédito, conocimiento de embarque</li>
+    </ul>
+    <div style="overflow-x:auto">
+    <table class="reg-table">
+      <tr><th>Plataforma</th><th>Sector</th><th>Funcionalidad clave</th><th>Adopción</th></tr>
+      <tr><td>IBM Food Trust</td><td>Alimentación</td><td>Trazabilidad en tiempo real</td><td>Walmart, Nestlé, Dole</td></tr>
+      <tr><td>TradeLens</td><td>Logística marítima</td><td>Digitalización del comercio global</td><td>Maersk, MSC</td></tr>
+      <tr><td>Sourcemap</td><td>Multi-sector</td><td>Mapeo de proveedores y riesgos ESG</td><td>Nike, IKEA</td></tr>
+      <tr><td>Bext360</td><td>Café, algodón</td><td>Trazabilidad con IoT y blockchain</td><td>Cooperativas LA</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Huella de carbono en logística</div>
+    <div class="card-title">Comparativa de emisiones por modo de transporte</div>
+    <div style="overflow-x:auto">
+    <table class="reg-table">
+      <tr><th>Modo</th><th>CO₂ g/ton·km</th><th>Ventajas</th><th>Limitaciones</th></tr>
+      <tr><td>Marítimo (contenedor)</td><td><strong style="color:#27500A">10–40</strong></td><td>Muy bajo en larga distancia, gran capacidad</td><td>Lento, emisiones de SOx y NOx</td></tr>
+      <tr><td>Ferroviario</td><td><strong style="color:#27500A">20–60</strong></td><td>Bajo en emisiones, escalable</td><td>Limitado por infraestructura</td></tr>
+      <tr><td>Carretera</td><td><strong style="color:#633806">60–150</strong></td><td>Flexible, puerta a puerta</td><td>Alto en emisiones, congestionado</td></tr>
+      <tr><td>Aéreo</td><td><strong style="color:#791F1F">500–1200</strong></td><td>Rápido, para alto valor añadido</td><td>Muy alto impacto ambiental</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-green">Certificaciones clave</div>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-name">ISO 14001</div><div class="cert-desc">Gestión ambiental. Más de 300.000 organizaciones certificadas globalmente.</div></div>
+      <div class="cert-card"><div class="cert-name">ISO 14064</div><div class="cert-desc">Huella de carbono. Cuantificación y reporte de GEI. Exigida por compradores europeos.</div></div>
+      <div class="cert-card"><div class="cert-name">B-Corp</div><div class="cert-desc">Certificación holística social y ambiental. Valorada en mercados premium.</div></div>
+      <div class="cert-card"><div class="cert-name">Fair Trade</div><div class="cert-desc">Condiciones justas para productores en desarrollo. Primas de precio y gobernanza.</div></div>
+      <div class="cert-card"><div class="cert-name">Rainforest Alliance</div><div class="cert-desc">Agricultura sostenible. Énfasis en biodiversidad, clima y bienestar de trabajadores.</div></div>
+      <div class="cert-card"><div class="cert-name">FSC / PEFC</div><div class="cert-desc">Gestión forestal responsable. Esencial para cumplimiento del EUDR.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-green">Premium pricing por sostenibilidad</div>
+    <div class="card-title">Sobreprecio que el mercado europeo paga por producto sostenible</div>
+    <div style="margin-top:8px">
+      <div class="premium-bar"><div class="premium-label">Café specialty (Fair Trade + Rainforest)</div><div class="premium-track"><div class="premium-fill" style="width:40%"></div></div><div class="premium-range">15–40% sobre precio convencional</div></div>
+      <div class="premium-bar"><div class="premium-label">Cacao certificado (chocolate premium)</div><div class="premium-track"><div class="premium-fill" style="width:35%"></div></div><div class="premium-range">20–35% sobre precio de bolsa</div></div>
+      <div class="premium-bar"><div class="premium-label">Textiles algodón orgánico certificado</div><div class="premium-track"><div class="premium-fill" style="width:50%"></div></div><div class="premium-range">25–50% sobre convencional</div></div>
+      <div class="premium-bar"><div class="premium-label">Productos B-Corp en alimentación</div><div class="premium-track"><div class="premium-fill" style="width:30%"></div></div><div class="premium-range">10–30% en lineales europeos</div></div>
+    </div>
+    <div class="note">Caso real: Una cooperativa colombiana de café pasó de 1,20 USD/lb (commodity) a 3,80–5,20 USD/lb con tostadores europeos, tras certificarse en Rainforest Alliance y adoptar trazabilidad blockchain. La inversión se amortizó en menos de 18 meses.</div>
+  </div>
+</div>
+
+<div id="sec-estrategias" class="section">
+  <div class="section-title">Estrategias de internacionalización sostenible</div>
+  <div class="section-desc">Selección de mercados con criterios ESG, modos de entrada y adaptación de producto.</div>
+
+  <div class="card">
+    <div class="badge badge-blue">2.1 · Evaluación de mercados ESG</div>
+    <div style="overflow-x:auto">
+    <table class="reg-table">
+      <tr><th>Dimensión</th><th>Indicador clave</th><th>Relevancia para la decisión</th></tr>
+      <tr><td>Regulatoria / ESG</td><td>Exigencias ESG del mercado destino</td><td>Define requisitos mínimos y coste de compliance</td></tr>
+      <tr><td>Demanda sostenible</td><td>Tamaño del mercado verde y tasa de crecimiento</td><td>Determina el potencial de premium pricing</td></tr>
+      <tr><td>Infraestructura</td><td>Cadena de frío, puertos verdes, certificadoras</td><td>Condiciona la viabilidad operativa</td></tr>
+      <tr><td>Reputación país</td><td>Índices de gobernanza y percepción sostenible</td><td>Impacta en la confianza del comprador europeo</td></tr>
+      <tr><td>Acceso financiero</td><td>Disponibilidad de financiación verde, acuerdos comerciales</td><td>Reduce el coste de internacionalización</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Modos de entrada y sostenibilidad</div>
+    <ul class="bullet-list">
+      <li><strong>Exportación directa:</strong> mayor control sobre la narrativa sostenible; requiere certificaciones consolidadas.</li>
+      <li><strong>Importador/distribuidor:</strong> acceso rápido pero menor control. Seleccionar distribuidores con valores ESG alineados.</li>
+      <li><strong>Joint Venture:</strong> comparte conocimiento de mercado; requiere alineamiento profundo en valores ESG.</li>
+      <li><strong>Filial propia:</strong> máximo control, mayor inversión inicial y exposición a riesgos locales.</li>
+      <li><strong>E-commerce internacional:</strong> creciente en productos de consumo; exige logística de última milla verde.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-green">Workshop: Caso cooperativa amazónica de cacao</div>
+    <div class="card-title">Cooperativa Amazónica de Cacao Fino — Ecuador</div>
+    <div class="card-body">150 familias productoras · 200 t/año · Variedad nacional arriba · Actualmente vendiendo a commodity price (2.800 USD/t). Objetivo: acceder al mercado europeo de chocolate premium a 5.000–7.000 USD/t.</div>
+    <div style="margin-top:12px">
+      <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary)">Preguntas guía del workshop</div>
+      <ul class="bullet-list">
+        <li>¿Qué certificaciones son prioritarias para el mercado europeo de chocolate premium y en qué orden obtenerlas?</li>
+        <li>¿Cuál es el modo de entrada más adecuado: broker, importador/distribuidor, venta directa o e-commerce B2C?</li>
+        <li>¿Qué requisitos del EUDR deben cumplirse y cómo se implementa la trazabilidad requerida?</li>
+        <li>¿Qué fuentes de financiación pueden apoyar la inversión en certificaciones y primeras exportaciones?</li>
+        <li>¿Qué ventajas competitivas sostenibles puede comunicar la cooperativa a compradores europeos?</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="sec-financiacion" class="section">
+  <div class="section-title">Financiación del comercio sostenible</div>
+  <div class="section-desc">Instrumentos financieros verdes, inversión de impacto y ayudas a la exportación sostenible.</div>
+
+  <div class="card">
+    <div class="badge badge-green">2.2 · Green Bonds e instrumentos de deuda</div>
+    <div class="card-title">Bonos verdes y deuda sostenible</div>
+    <div class="card-body" style="margin-bottom:12px">El mercado global de bonos verdes superó el billón de dólares en emisiones anuales en 2023. Para PyMEs exportadoras, el acceso suele ser indirecto, a través de fondos de impacto o líneas de crédito verde de bancos de desarrollo.</div>
+    <ul class="bullet-list">
+      <li><strong>Bonos verdes soberanos:</strong> emitidos por gobiernos (Chile, México, Colombia); financian infraestructura verde.</li>
+      <li><strong>Social bonds y sustainability-linked bonds:</strong> vinculan el coste del crédito al cumplimiento de métricas ESG.</li>
+      <li><strong>Sustainability-Linked Loans (SLL):</strong> créditos cuyo tipo de interés varía según cumplimiento de objetivos de sostenibilidad.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-purple">Inversión de impacto y fondos especializados</div>
+    <div style="overflow-x:auto">
+    <table class="reg-table">
+      <tr><th>Tipo de inversor</th><th>Foco sectorial</th><th>Ejemplo de fondo / entidad</th></tr>
+      <tr><td>Fondo de impacto</td><td>Agroalimentario sostenible</td><td>Root Capital, Triodos, Bamboo Capital</td></tr>
+      <tr><td>Banco de desarrollo</td><td>Infraestructura y PyME</td><td>BID Invest, CAF, IFC, EFSD+</td></tr>
+      <tr><td>Corporate venture</td><td>Supply chain sostenible</td><td>Unilever Ventures, LVMH Ventures</td></tr>
+      <tr><td>Plataforma fintech</td><td>Financiación comercial</td><td>Taulia, Santander Trade, Konfío</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Incentivos y ayudas a la exportación</div>
+    <ul class="bullet-list">
+      <li><strong>ICEX y agencias de promoción:</strong> co-financiación de certificaciones, ferias y misiones comerciales en mercados verdes.</li>
+      <li><strong>BID / CAF:</strong> líneas específicas para PyMEs exportadoras sostenibles de América Latina; tasas preferentes y asistencia técnica.</li>
+      <li><strong>ITC (UNCTAD):</strong> apoyo técnico y financiero a exportadores de países en desarrollo para cumplimiento de normas de sostenibilidad.</li>
+      <li><strong>Acuerdo UE-Mercosur:</strong> en fase de ratificación, incluye capítulos de sostenibilidad con compromisos vinculantes.</li>
+    </ul>
+  </div>
+</div>
+
+<div id="sec-operaciones" class="section">
+  <div class="section-title">Operaciones internacionales sostenibles</div>
+  <div class="section-desc">Logística verde, gestión de riesgos ESG y due diligence de proveedores.</div>
+
+  <div class="card">
+    <div class="badge badge-green">3.1 · Logística verde</div>
+    <div class="card-title">Optimización de rutas y reducción de huella logística</div>
+    <ul class="bullet-list">
+      <li><strong>Análisis multimodal:</strong> combinar marítimo + ferroviario reduce hasta un 40% las emisiones vs. transporte puramente por carretera.</li>
+      <li><strong>Nearshoring y reshoring:</strong> localización de proveedores cercanos al mercado de destino, tendencia estructural potenciada por la sostenibilidad.</li>
+      <li><strong>Carga consolidada (LCL):</strong> reduce emisiones por unidad y coste logístico al consolidar cargas de múltiples exportadores.</li>
+      <li><strong>Transporte marítimo de baja emisión:</strong> buques con GNL, metanol verde o amoníaco con rutas de menor huella.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Última milla verde en entornos urbanos</div>
+    <div class="card-body" style="margin-bottom:10px">La distribución de última milla concentra hasta el 30% de las emisiones de CO₂ del transporte de mercancías. Las ciudades europeas implementan zonas de bajas emisiones (ZBE). Soluciones:</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="badge badge-green">Vehículos eléctricos ligeros</span>
+      <span class="badge badge-green">Cargobikes y triciclos eléctricos</span>
+      <span class="badge badge-green">Hubs logísticos periurbanos</span>
+      <span class="badge badge-green">Locker networks</span>
+      <span class="badge badge-green">Drones (fase piloto UE)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-amber">3.2 · Gestión de riesgos ESG</div>
+    <div class="card-title">Tipos de riesgo y medidas de mitigación</div>
+    <div style="overflow-x:auto">
+    <table class="reg-table">
+      <tr><th>Tipo de riesgo</th><th>Ejemplo concreto</th><th>Medida de mitigación</th></tr>
+      <tr><td>Regulatorio</td><td>CBAM aumenta coste de exportación de acero</td><td>Descarbonización del proceso productivo, energía renovable</td></tr>
+      <tr><td>Reputacional</td><td>Caso de trabajo infantil en proveedor</td><td>Auditorías regulares, cláusulas contractuales ESG, due diligence</td></tr>
+      <tr><td>Climático físico</td><td>Huracán interrumpe producción agrícola</td><td>Diversificación geográfica, seguros climáticos, inventarios de seguridad</td></tr>
+      <tr><td>Greenwashing</td><td>Alegaciones sostenibles no documentadas</td><td>Certificaciones verificadas, datos auditados, comunicación precisa</td></tr>
+      <tr><td>Mercado</td><td>Nuevo competidor certificado ocupa cuota</td><td>Inversión anticipada en sostenibilidad como barrera de entrada</td></tr>
+    </table>
+    </div>
+    <div class="warn">La Nueva Directiva Europea contra el Greenwashing (Green Claims Directive) exige que cualquier afirmación ambiental sea específica, cuantificada y verificada por terceros antes de comunicarse al consumidor.</div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Due diligence de proveedores: marco práctico</div>
+    <ol class="steps">
+      <li>Mapeo de la cadena: identificar todos los proveedores Tier 1 (directos), Tier 2 y Tier 3 (indirectos) con información geográfica y sectorial.</li>
+      <li>Evaluación de riesgo inherente: cruzar información sectorial y geográfica con bases de datos de riesgo ESG.</li>
+      <li>Cuestionario de sostenibilidad a proveedores: evaluación anual de políticas ambientales, laborales y de integridad.</li>
+      <li>Auditorías in situ: para proveedores de alto riesgo; pueden ser propias, compartidas o delegadas en certificadoras (SA8000, Sedex/SMETA).</li>
+      <li>Plan de mejora y seguimiento: proveedores con incumplimientos reciben planes de acción con plazos y monitoreo antes de decisiones de compra.</li>
+    </ol>
+  </div>
+</div>
+
+<div id="sec-negociacion" class="section">
+  <div class="section-title">Simulación de negociación internacional</div>
+  <div class="section-desc">Role-playing B2B entre exportador latinoamericano e importador europeo con información asimétrica real.</div>
+
+  <div class="role-grid">
+    <div class="role-card">
+      <span class="role-tag tag-exp">Exportador</span>
+      <div class="role-name">Café Monteverde S.A. de C.V. · Guatemala</div>
+      <div class="role-detail">Arábica lavado, finca propia 45 ha, 2.100 m.s.n.m. Cert. Orgánico USDA/EU, Rainforest Alliance. Sin Fair Trade (en proceso).<br><br><strong>Precio objetivo:</strong> 5,80 USD/lb · Mínimo: 4,20 USD/lb<br><strong>Capacidad:</strong> 80 t/año · Necesita cerrar contrato en 3 meses<br><em>Confidencial: oferta alternativa de broker chino a 4,60 USD/lb.</em></div>
+    </div>
+    <div class="role-card">
+      <span class="role-tag tag-imp">Importador</span>
+      <div class="role-name">Nordic Green Coffee GmbH · Hamburgo</div>
+      <div class="role-detail">Importador-tostador. Clientes: cafeterías premium, supermercados ecológicos, suscriptores online. Requiere trazabilidad blockchain y Fair Trade obligatorio.<br><br><strong>Precio objetivo:</strong> 4,80–5,20 USD/lb<br><strong>Volumen:</strong> 300 t/año de compra<br><em>Confidencial: su proveedor en Honduras no tiene Fair Trade y perderá contrato en 6 meses.</em></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-purple">Puntos de negociación</div>
+    <div class="neg-table-wrap">
+    <table class="reg-table">
+      <tr><th>Punto</th><th style="color:#085041">Exportador</th><th style="color:#3C3489">Importador</th></tr>
+      <tr><td>Precio (USD/lb)</td><td>5,80 (mínimo 5,20)</td><td>4,80 (máximo 5,40)</td></tr>
+      <tr><td>Certificación Fair Trade</td><td>En proceso, 8 meses</td><td>Obligatoria antes del 1er envío</td></tr>
+      <tr><td>Trazabilidad blockchain</td><td>Disponible básica (parcela, cosecha)</td><td>Requiere temperatura de transporte incluida</td></tr>
+      <tr><td>Volumen y plazo</td><td>80 t/año, contrato 2 años</td><td>100–120 t/año, contrato 1 año renovable</td></tr>
+      <tr><td>Transporte</td><td>CIF Hamburgo, flete estándar</td><td>CIF + certificado de huella de carbono</td></tr>
+      <tr><td>Penalizaciones ESG</td><td>Sin penalizaciones en contrato</td><td>Penalización del 10% por incumplimiento de origen</td></tr>
+      <tr><td>Pago</td><td>30% anticipo, 70% contra BL</td><td>100% contra documentos (60 días)</td></tr>
+    </table>
+    </div>
+    <div class="warn">Ninguna de las dos partes conoce las restricciones ni la oferta alternativa de la contraparte. Esta asimetría es la que hace realista el ejercicio.</div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Estructura del ejercicio (45 min)</div>
+    <ol class="steps">
+      <li>Preparación individual (10 min): leer el briefing, definir el BATNA, priorizar puntos y establecer estrategia.</li>
+      <li>Ronda de apertura (10 min): presentaciones y posiciones iniciales. Se establecen prioridades de cada parte.</li>
+      <li>Negociación por puntos (20 min): se negocian punto a punto, con posibilidad de intercambios y concesiones vinculadas.</li>
+      <li>Cierre o impasse (5 min): intentar llegar a acuerdo o declarar impasse con justificación.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-green">Lecciones clave de la negociación sostenible</div>
+    <ul class="bullet-list">
+      <li>Las certificaciones sostenibles no son solo un requisito; son un activo negociador que permite obtener mejores precios y contratos más largos.</li>
+      <li>La transparencia y la trazabilidad generan confianza, base de relaciones comerciales sostenibles a largo plazo.</li>
+      <li>El BATNA sostenible no es solo el precio alternativo, sino también la alternativa en términos de reputación y alineamiento de valores.</li>
+      <li>Las cláusulas ESG en contratos (penalizaciones, derecho de auditoría, requisitos de trazabilidad) se están convirtiendo en estándar con compradores europeos.</li>
+      <li>La negociación de términos ESG requiere conocimiento técnico preciso: no basta con afirmar que uno es sostenible, hay que cuantificar, certificar y demostrar.</li>
+    </ul>
+  </div>
+
+  <div class="note" style="margin-top:1rem">El comercio internacional sostenible ya no es una tendencia marginal. Es el nuevo marco de funcionamiento del comercio global, impulsado por regulaciones de cumplimiento obligatorio, transformación de la demanda y exigencias de los mercados de capitales.</div>
+</div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('visible');
+  const map = {inicio:0,regulatorio:1,cbam:2,cadenas:3,estrategias:4,financiacion:5,operaciones:6,negociacion:7};
+  document.querySelectorAll('.tab-btn')[map[id]].classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
